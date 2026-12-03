@@ -1,6 +1,8 @@
-def main():
-    print("Hello from advanced-rag-system!")
+from src.exceptions.exceptions import RAGError
 
-
-if __name__ == "__main__":
-    main()
+try:
+    docs = ingestor.load("bad.pdf")
+except Exception as e:
+    err = RAGError("PDF load failed", e)
+    log.error("load_failed", **err.log_fields())
+    raise err from e

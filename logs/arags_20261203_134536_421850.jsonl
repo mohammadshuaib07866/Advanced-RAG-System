@@ -1,0 +1,3 @@
+{"version": "1.0", "event": "app_started", "logger": "ARAGS", "level": "info", "timestamp": "2026-12-03T08:15:36.425107Z"}
+{"file": "report.pdf", "pages": 12, "event": "document_loaded", "logger": "ARAGS", "level": "info", "timestamp": "2026-12-03T08:15:36.426321Z"}
+{"file": "report.pdf", "page": 7, "event": "empty_page", "logger": "ARAGS", "level": "warning", "timestamp": "2026-12-03T08:15:36.426466Z"}
