@@ -1,8 +1,15 @@
+from src.logger.logging import RAGLogger
 from src.exceptions.exceptions import RAGError
+import sys,os
+from src.document_pipeline.document_ingestion import DocumentIngestion
 
-try:
-    docs = ingestor.load("bad.pdf")
-except Exception as e:
-    err = RAGError("PDF load failed", e)
-    log.error("load_failed", **err.log_fields())
-    raise err from e
+ingestion = DocumentIngestion()
+
+docs = ingestion.load_documents_from_folder("data/documents")
+print("Total pages:", len(docs))
+
+if not docs:
+    print("Koi document load nahi hua. Logs check karo.")
+else:
+    print(docs[1].page_content[:100])
+    print(docs[1].metadata)

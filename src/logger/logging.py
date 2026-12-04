@@ -209,4 +209,16 @@ class RAGLogger:
  
     def __exit__(self, *_: object) -> None:
         self.close()
- 
+        
+    
+_rag_logger: RAGLogger | None = None      # <- zero indent
+_singleton_lock = threading.Lock()        # <- zero indent
+
+
+def get_rag_logger(name: str = LOGGER_NAME) -> BoundLogger:   # <- zero indent
+    """Return a logger backed by ONE shared RAGLogger (one log file per run)."""
+    global _rag_logger
+    with _singleton_lock:
+        if _rag_logger is None:
+            _rag_logger = RAGLogger()
+        return _rag_logger.get_logger(name)
